@@ -1,6 +1,6 @@
 # Currículo digital — Richard Marlon Balestrim
 
-Atualizado a partir do PDF fornecido em 25/12/2026. Textos, datas e seções seguem o documento, inclusive “mês/2026”. O arquivo original em Downloads permanece intacto. O telefone foi removido da página e de todos os PDFs versionados; a cópia para download está em `assets/cv/curriculo-richard-balestrim.pdf`.
+Atualizado a partir do PDF fornecido em 25/12/2026. Textos e seções seguem o documento. As datas dos três projetos foram atualizadas, por solicitação do titular, para junho/2026, julho/2026 e agosto/2026. O arquivo original em Downloads permanece intacto. O telefone foi removido da página e de todos os PDFs versionados; a cópia para download está em `assets/cv/curriculo-richard-balestrim.pdf`.
 
 Abra `index.html` no navegador ou execute `python -m http.server 8000` na raiz do portfólio e acesse http://localhost:8000/qa-digital-cv/.
 
