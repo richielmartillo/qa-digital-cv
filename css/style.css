@@ -1477,3 +1477,14 @@ html[data-theme="futurista"] h1>span { color:var(--gold); }
 .contact-links>a { font-size:clamp(15px,1.65vw,24px); gap:12px; min-width:0; }
 .contact-links>a>span:first-child { min-width:0; overflow-wrap:anywhere; }
 html[data-theme="minimalista"] .reveal-ready { animation:none; }
+
+/* Full source curriculum: retain the site's palette, typography and breakpoints. */
+.sidebar-content { min-height:0; overflow-y:auto; }
+.cv-identification h1 { margin-bottom:28px; }
+.cv-contact { max-width:760px; line-height:2; overflow-wrap:anywhere; }
+.cv-section > p, .cv-section li { color:var(--muted); max-width:960px; }
+.cv-section > p { margin-top:24px; }
+.cv-section li { margin-bottom:12px; }
+.cv-section a, .cv-contact a { color:var(--green); text-decoration:underline; text-underline-offset:3px; }
+.cv-section h2 { font-size:clamp(23px,2.3vw,36px); overflow-wrap:anywhere; }
+@media(max-width:700px) { .sidebar-content { max-height:65vh; } .cv-identification h1 { font-size:clamp(32px,9vw,60px); } }

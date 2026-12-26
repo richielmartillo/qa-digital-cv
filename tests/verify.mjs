@@ -73,16 +73,16 @@ function boot({ reduced = false, observer = true } = {}) {
   return { root, nodes, sections, links, document, window, mobile, label, details, observed, get prints() { return prints; }, reveal: entries => observerCallback(entries) };
 }
 
-test('all internal links resolve to unique IDs; seven sections exist', () => {
+test('all internal links resolve to unique IDs; ten sections exist', () => {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, id] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(id), `Missing #${id}`);
-  assert.equal((html.match(/<section /g) ?? []).length, 7);
+  assert.equal((html.match(/<section /g) ?? []).length, 10);
 });
 
 test('public resources are local and present, including the official PDF', () => {
   for (const [, path] of html.matchAll(/(?:src|href)="((?:css|js|assets)\/[^"#]+)"/g)) assert.ok(existsSync(resolve(rootDir, path)), path);
-  assert.match(html, /href="assets\/cv\/Richard_Marlon_Balestrim_CV_PT\.pdf" download=/);
+  assert.match(html, /href="assets\/cv\/curriculo-richard-balestrim\.pdf" download=/);
   assert.doesNotMatch(html, /<(?:iframe|form)\b|https?:\/\/[^"\s]+\.(?:js|css)(?:["?])/i);
 });
 

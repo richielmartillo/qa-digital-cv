@@ -1,16 +1,11 @@
 # Currículo digital — Richard Marlon Balestrim
 
-HTML5, CSS3 e JavaScript puro, com interface futurista, modo minimalista, navegação lateral e idiomas pt-BR, es-AR e en. Sem frameworks ou dependências de produção. Esta atualização altera somente documentos, seleção de download, textos de ajuda e testes; preserva o conteúdo profissional e o visual do site.
+Atualizado a partir do PDF fornecido em 25/12/2026. Textos, datas e seções seguem o documento, inclusive “mês/2026”. O original permanece intacto; a cópia para download está em `assets/cv/curriculo-richard-balestrim.pdf`.
 
-## Downloads por idioma
+Abra `index.html` no navegador ou execute `python -m http.server 8000` na raiz do portfólio e acesse http://localhost:8000/qa-digital-cv/.
 
-| Idioma selecionado | Arquivo em `assets/cv/` | Documento |
-| --- | --- | --- |
-| pt-BR | `Richard_Marlon_Balestrim_CV_PT.pdf` | Original EBAC em português, bytes preservados |
-| es-AR | `Richard_Marlon_Balestrim_CV_ES.pdf` | Tradução completa para espanhol argentino |
-| en | `Richard_Marlon_Balestrim_CV_EN.pdf` | Tradução completa para inglês profissional |
+A interface apresenta o original em português. Os catálogos e PDFs traduzidos anteriores permanecem arquivados, sem referências na página atual.
 
+Verificações: `python qa-digital-cv/tests/updated-cv.py` (requer PyMuPDF) e `node --test qa-digital-cv/tests/verify.mjs`, executados na raiz do portfólio. Os testes antigos de tradução e geração de PDFs referem-se à versão anterior.
 
-
-
-
+Validação visual em Chrome: `node qa-digital-cv/tests/check-updated-browser.mjs` (1440 e 390 px; capturas em `qa-digital-cv/tmp/`).
