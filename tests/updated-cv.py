@@ -31,6 +31,17 @@ def normalize(value):
     return re.sub(r'\s+', ' ', value.replace('\u200b', '').replace('●', ' ')).strip()
 
 class UpdatedCurriculum(unittest.TestCase):
+    def test_phone_removed_from_public_html_and_pdfs(self):
+        html = (ROOT/'index.html').read_text(encoding='utf-8')
+        self.assertNotIn('tel:', html)
+        phone = r'44[\s()-]*9(?:[\s()-]*\d){8}'
+        self.assertNotRegex(html, phone)
+        for path in [*ROOT.glob('*.pdf'), *ROOT.glob('assets/cv/*.pdf')]:
+            with self.subTest(pdf=path.name), fitz.open(path) as pdf:
+                self.assertNotRegex(' '.join(page.get_text() for page in pdf), phone)
+                for page in pdf:
+                    self.assertFalse(any(link.get('uri', '').startswith('tel:') for link in page.get_links()))
+
     def test_complete_text_and_order_match_pdf(self):
         parser = CurriculumParser()
         parser.feed((ROOT/'index.html').read_text(encoding='utf-8'))

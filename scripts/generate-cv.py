@@ -66,7 +66,7 @@ def generate(lang, data):
     para('<link href="https://www.linkedin.com/in/richard-marlon-balestrim" color="blue"><u>www.linkedin.com/in/richard-marlon-balestrim</u></link>',116,x=48,width=251,size=9.5,align=TA_CENTER)
     para('GitHub:',128,x=48,width=251,align=TA_CENTER)
     para('<link href="https://richielmartillo.github.io/qa-portfolio/" color="blue"><u>github.com/richielmartillo/qa-portfolio</u></link>',139,x=48,width=251,size=9.5,align=TA_CENTER)
-    for i,line in enumerate(['44 999430660','richardbalestrim8@gmail.com',data['location'],data['relocation']]):
+    for i,line in enumerate(['richardbalestrim8@gmail.com',data['location'],data['relocation']]):
         para(line,85+i*13.5,x=330,width=212,align=TA_CENTER)
     para(data['objectiveLabel'],172,size=9,align=TA_CENTER)
     para(data['objective'],185,size=16,leading=19,align=TA_CENTER)

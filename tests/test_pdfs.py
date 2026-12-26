@@ -57,7 +57,7 @@ class Documents(unittest.TestCase):
         for suffix in ['PT','ES','EN']:
             with self.subTest(suffix=suffix):
                 doc=fitz.open(self.path(suffix));text=normalize(' '.join(p.get_text() for p in doc))
-                for term in ['Richard Marlon Balestrim','44 999430660','richardbalestrim8@gmail.com','Honorable Senado de la Nación Argentina','Escuela de Educación Secundaria N° 13','Hub de Leitura','Cypress','Cucumber','Appium','Postman','WebdriverIO','Charles Proxy','Jenkinsfile','Python','MongoDB','TypeScript','2026','2022','2016','2025','2009']:
+                for term in ['Richard Marlon Balestrim','richardbalestrim8@gmail.com','Honorable Senado de la Nación Argentina','Escuela de Educación Secundaria N° 13','Hub de Leitura','Cypress','Cucumber','Appium','Postman','WebdriverIO','Charles Proxy','Jenkinsfile','Python','MongoDB','TypeScript','2026','2022','2016','2025','2009']:
                     self.assertIn(term,text)
                 links=[l['uri'].replace('http:','https:') for p in doc for l in p.get_links() if 'uri' in l]
                 for url in ['https://www.linkedin.com/in/richard-marlon-balestrim','https://richielmartillo.github.io/qa-portfolio/','https://github.com/richielmartillo/hub-de-leitura-api-cypress','https://github.com/richielmartillo/hub-de-leitura-testes-api-postman']:
