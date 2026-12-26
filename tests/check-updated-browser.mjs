@@ -40,6 +40,17 @@ try {
   await send('Emulation.setDeviceMetricsOverride',{width,height:1000,deviceScaleFactor:1,mobile:false},sessionId);
   await send('Page.navigate',{url:new URL('../index.html',import.meta.url).href},sessionId);
   await waitFor(()=>evaluate('document.readyState === "complete" && document.documentElement.classList.contains("js-enabled")'),'load');
+  await waitFor(()=>evaluate('Boolean(window.CVI18n)'),'language controls');
+  for (const [language, heading, month] of [['es-AR','OBJETIVO PROFESIONAL','junio/2026'],['en','CAREER OBJECTIVE','June/2026'],['pt-BR','OBJETIVO PROFISSIONAL','junho/2026']]) {
+   await evaluate('document.querySelector("#language-toggle").click()');
+   if(!await evaluate('!document.querySelector("#language-options").hidden'))throw Error('Language menu');
+   await evaluate(`document.querySelector('[data-language="${language}"]').click()`);
+   const result=await evaluate(`({lang:document.documentElement.lang, heading:document.querySelector('#objetivo-title').textContent, text:document.querySelector('main').textContent, pdf:document.querySelector('.download-button').getAttribute('href'), hidden:document.querySelector('#language-options').hidden, overflow:document.documentElement.scrollWidth>innerWidth})`);
+   if(result.lang!==language || result.heading!==heading || !result.text.includes(month))throw Error('Current translation '+language);
+   if(/44\s*9(?:\s*\d){8}/.test(result.text) || result.pdf!=='assets/cv/curriculo-richard-balestrim.pdf')throw Error('Privacy/download '+language);
+   if(!result.hidden || result.overflow)throw Error('Language layout '+width+' '+language);
+   console.log('PASS current translation, dates, privacy, download: '+width+' '+language);
+  }
   if(await evaluate('document.documentElement.scrollWidth > innerWidth'))throw Error('Horizontal overflow '+width);
   if(width===390) {
    await evaluate('document.querySelector(".menu-toggle").click()');
