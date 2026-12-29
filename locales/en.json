@@ -146,7 +146,7 @@
   "internationalThree": "Multicultural experience across Brazil and Argentina, fluent in Spanish and Portuguese.",
   "projectVersioning": "Project organization and version control with Git/GitHub.",
   "downloadNote": "PDF · English · 2 pages",
-  "downloadHint": "Download the updated résumé in Portuguese, 2 pages",
+  "downloadHint": "Download résumé in English, 2 pages",
   "downloadUnavailable": "The English version is currently unavailable. The PDF could not be retrieved. Please try again later.",
   "current000": "Identity and contact",
   "current001": "Professional objective",
@@ -168,7 +168,7 @@
   "current017": "User Validation with Jest, REST API and Swaguer August/2026",
   "current018": "Development of a user validation application with JavaScript and a CRUD REST API using Node.js and Express. Unit tests with Jest and endpoint tests with Supertest, achieving 25 passing tests and 94.44% statement coverage. Interactive API documentation with Swagger and a web interface with HTML and CSS.",
   "current019": "Links and content work without JavaScript. The download button provides the updated PDF in Portuguese.",
-  "current020": "PDF without phone · Portuguese · 2 pages",
+  "current020": "PDF · English · 2 pages",
   "current021": "CAREER OBJECTIVE",
   "current022": "SUMMARY OF QUALIFICATIONS",
   "current023": "EDUCATION",
@@ -195,5 +195,13 @@
   "current044": "Supported stockroom operations, product picking and replenishment of sales areas.",
   "current045": "Worked efficiently, with attention to detail, responsibility and adaptability to different operational routines.",
   "current046": "JavaScript | TypeScript | HTML | CSS | React | Python. Manual testing | automated testing | Cypress | Appium | Postman | Charles Proxy | k6 | JMeter | SQL | NoSQL | MongoDB | Git/GitHub | Docker | Jenkinsfile | API testing | end-to-end testing | bug documentation and business rule validation.",
-  "current047": "INTERNATIONAL EXPERIENCE"
+  "current047": "INTERNATIONAL EXPERIENCE",
+  "course0": "Basic Programmer - Escuela de Educación Secundaria N° 13 Mar del Tuyú - La Costa - 2009",
+  "course1": "Learn TypeScript in 7 Days with Practical Projects - Udemy - 2025",
+  "course2": "JavaScript from Beginner to Advanced - Udemy - 2025",
+  "course3": "Complete Web Development Training + 50 Real Projects - Udemy - 2025",
+  "course4": "Learn Python Programming for Beginners - Udemy - 2025",
+  "course5": "Prompt Engineering with AI - Udemy - 2025",
+  "course6": "Career Planning - EBAC - 2025",
+  "course7": "Artificial Intelligence - EBAC - 2025"
 }

@@ -23,5 +23,5 @@ test('professional contact channels remain accessible without JavaScript', () =>
     'https://github.com/richielmartillo/qa-portfolio',
     'https://richielmartillo.github.io/qa-portfolio/',
   ]) assert.ok(html.includes(`href="${url}"`), url);
-  assert.match(html, /id="contato"/);
+  assert.match(html, /id="identificacao"/);
 });

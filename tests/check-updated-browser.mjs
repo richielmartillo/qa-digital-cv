@@ -47,7 +47,7 @@ try {
    await evaluate(`document.querySelector('[data-language="${language}"]').click()`);
    const result=await evaluate(`({lang:document.documentElement.lang, heading:document.querySelector('#objetivo-title').textContent, text:document.querySelector('main').textContent, pdf:document.querySelector('.download-button').getAttribute('href'), hidden:document.querySelector('#language-options').hidden, overflow:document.documentElement.scrollWidth>innerWidth})`);
    if(result.lang!==language || result.heading!==heading || !result.text.includes(month))throw Error('Current translation '+language);
-   if(/44\s*9(?:\s*\d){8}/.test(result.text) || result.pdf!=='assets/cv/curriculo-richard-balestrim.pdf')throw Error('Privacy/download '+language);
+   if(/44\s*9(?:\s*\d){8}/.test(result.text) || result.pdf!==`assets/cv/Richard_Marlon_Balestrim_CV_${{'pt-BR':'PT','es-AR':'ES',en:'EN'}[language]}.pdf`)throw Error('Privacy/download '+language);
    if(!result.hidden || result.overflow)throw Error('Language layout '+width+' '+language);
    console.log('PASS current translation, dates, privacy, download: '+width+' '+language);
   }

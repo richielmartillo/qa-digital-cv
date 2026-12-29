@@ -18,6 +18,7 @@ async function waitFor(fn,label,timeout=30000){
   while(Date.now()<end){const result=await fn();if(result)return result;await delay(100);}
   throw Error('Timed out: '+label);
 }
+const consoleErrors=[];
 let socket;let nextId=0;const pending=new Map();
 function send(method,params={},sessionId){
   return new Promise((resolve,reject)=>{
@@ -32,11 +33,17 @@ try {
   socket=new WebSocket(`ws://127.0.0.1:${port}${path}`);
   await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
   socket.onmessage=event=>{
-    const data=JSON.parse(event.data);const request=pending.get(data.id);
+    const data=JSON.parse(event.data);
+    if(data.method==='Runtime.exceptionThrown')consoleErrors.push(JSON.stringify(data.params));
+    if(data.method==='Runtime.consoleAPICalled' && data.params.type==='error')consoleErrors.push(JSON.stringify(data.params));
+    if(data.method==='Log.entryAdded' && data.params.entry.level==='error')consoleErrors.push(JSON.stringify(data.params));
+    const request=pending.get(data.id);
     if(request){pending.delete(data.id);data.error?request.reject(Error(JSON.stringify(data.error))):request.resolve(data.result);}
   };
   const {targetId}=await send('Target.createTarget',{url:'about:blank'});
   const {sessionId}=await send('Target.attachToTarget',{targetId,flatten:true});
+  await send('Runtime.enable',{},sessionId);
+  await send('Log.enable',{},sessionId);
   const evaluate=async expression=>{
     const result=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true},sessionId);
     if(result.exceptionDetails)throw Error(JSON.stringify(result.exceptionDetails));
@@ -58,16 +65,24 @@ try {
   const digest=buffer=>createHash('sha256').update(buffer).digest('hex');
   for(const width of [1280,375]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width===375},sessionId);
-    const folder=resolve(downloads,String(width));mkdirSync(folder);
+    for(const theme of ['futurista','minimalista']) {
+    await evaluate(`if(document.documentElement.dataset.theme!==${JSON.stringify(theme)})document.querySelector('.theme-toggle').click();true`);
+    const folder=resolve(downloads,String(width),theme);mkdirSync(folder,{recursive:true});
     await send('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:folder});
     for(const [lang,suffix] of [['pt-BR','PT'],['es-AR','ES'],['en','EN']]){
       const name=`Richard_Marlon_Balestrim_CV_${suffix}.pdf`;
       const expected=digest(readFileSync(resolve(root,'assets/cv',name)));
       await evaluate(`window.CVI18n.setLanguage(${JSON.stringify(lang)});document.querySelector('.download-button').click();true`);
-      await waitFor(()=>existsSync(resolve(folder,name)) && digest(readFileSync(resolve(folder,name)))===expected,`${width}px ${lang} saved PDF`);
-      console.log(`PASS ${width}px ${lang}: native saved file matches source SHA-256`);
+      await waitFor(()=>existsSync(resolve(folder,name)) && digest(readFileSync(resolve(folder,name)))===expected,`${width}px ${theme} ${lang} saved PDF`);
+      const {spawnSync}=await import('node:child_process');
+      const contentCheck=spawnSync('python',['-c',"import fitz,sys; d=fitz.open(sys.argv[1]); t=' '.join(p.get_text() for p in d); markers={'pt-BR':['OBJETIVO PROFISSIONAL','junho/2026'],'es-AR':['OBJETIVO PROFESIONAL','junio/2026'],'en':['CAREER OBJECTIVE','June/2026']}; assert len(d)==2; assert all(v in t for v in markers[sys.argv[2]])",resolve(folder,name),lang],{encoding:'utf8',windowsHide:true});
+      if(contentCheck.status!==0)throw Error(contentCheck.stderr);
+      if(consoleErrors.length)throw Error(consoleErrors.join('\n'));
+      console.log(`PASS ${width}px ${theme} ${lang}: filename, internal language, SHA-256 and console`);
     }
   }
+  }
+  writeFileSync(resolve(session,'matrix.json'),JSON.stringify({combinations:12,consoleErrors},null,2));
   console.log('Evidence: '+session);
 } finally {
   if(socket?.readyState===WebSocket.OPEN){await send('Browser.close').catch(()=>{});socket.close();}

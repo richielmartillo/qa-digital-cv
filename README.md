@@ -4,7 +4,7 @@ Atualizado a partir do PDF fornecido em 25/12/2026. Textos e seções seguem o d
 
 Abra `index.html` no navegador ou execute `python -m http.server 8000` na raiz do portfólio e acesse http://localhost:8000/qa-digital-cv/.
 
-A interface oferece português, espanhol e inglês pelo seletor de idioma, com traduções do conteúdo atualizado. A escolha é salva no navegador. O download oferece o PDF atualizado em português em todos os idiomas, conforme indicado no botão; os PDFs traduzidos antigos continuam arquivados, sem referências na página.
+A interface oferece português, espanhol e inglês pelo seletor de idioma, com traduções do conteúdo atualizado. A escolha é salva no navegador. O download acompanha o idioma ativo usando os PDFs PT, ES e EN em assets/cv, com caminhos relativos. Os PDFs traduzidos existentes foram reutilizados; contatos pessoais foram removidos dos PDFs públicos.
 
 Verificações: `python qa-digital-cv/tests/updated-cv.py` (requer PyMuPDF) e `node --test qa-digital-cv/tests/verify.mjs`, executados na raiz do portfólio. Os testes antigos de tradução e geração de PDFs referem-se à versão anterior.
 

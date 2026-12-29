@@ -146,7 +146,7 @@
   "internationalThree": "Vivência multicultural Brasil-Argentina, com fluência em espanhol e português.",
   "projectVersioning": "Organização e versionamento dos projetos com Git/GitHub.",
   "downloadNote": "PDF original · Português · 2 páginas",
-  "downloadHint": "Baixar currículo atualizado em português, 2 páginas",
+  "downloadHint": "Baixar currículo em português, 2 páginas",
   "downloadUnavailable": "A versão em português está indisponível no momento. Não foi possível obter o PDF. Tente novamente mais tarde.",
   "current000": "Identificação e contato",
   "current001": "Objetivo profissional",
@@ -168,7 +168,7 @@
   "current017": "Validação de usuários com Jest, API REST e Swaguer agosto/2026",
   "current018": "Desenvolvimento de uma aplicação de validação de usuários com JavaScript e uma API REST CRUD utilizando Node.js e Express. Criação de testes unitários com Jest e testes de endpoints com Supertest, alcançando 25 testes aprovados e 94,44% de cobertura de instruções. Documentação interativa da API com Swagger e interface web com HTML e CSS.",
   "current019": "Os links e o conteúdo funcionam sem JavaScript. O botão Baixar currículo disponibiliza o PDF oficial em português.",
-  "current020": "PDF sem telefone · Português · 2 páginas",
+  "current020": "PDF · Português · 2 páginas",
   "current021": "OBJETIVO PROFISSIONAL",
   "current022": "RESUMO DE QUALIFICAÇÕES",
   "current023": "FORMAÇÃO",
@@ -195,5 +195,13 @@
   "current044": "Apoio ao estoque, separação de produtos e abastecimento das áreas de venda.",
   "current045": "Atuação com agilidade, atenção aos detalhes, responsabilidade e adaptabilidade a diferentes rotinas operacionais",
   "current046": "JavaScript | TypeScript | HTML | CSS | React | Python. Testes manuais | testes automatizados | Cypress | Appium | Postman | Charles Proxy | k6 | JMeter | SQL | NoSQL | MongoDB | Git/GitHub | Docker | Jenkinsfile | testes de API | testes end-to-end | documentação de bugs e validação de regras de negócio.",
-  "current047": "VIVÊNCIA INTERNACIONAL"
+  "current047": "VIVÊNCIA INTERNACIONAL",
+  "course0": "Programador básico - Escuela de Educación Secundaria N° 13 Mar del Tuyú - La Costa - 2009",
+  "course1": "Aprenda TypeScript em 7 dias com projetos práticos – Udemy - 2025",
+  "course2": "JavaScript Do Zero ao Avançado - Udemy - 2025",
+  "course3": "Formação Desenvolvimento Web Completo + 50 Projetos Reais - Udemy - 2025",
+  "course4": "Aprenda Programação Python para iniciantes - Udemy - 2025",
+  "course5": "Engenharia de Prompts com IA - Udemy - 2025",
+  "course6": "Plano de carreira - EBAC - 2025",
+  "course7": "Inteligência Artificial - EBAC - 2025"
 }

@@ -57,7 +57,7 @@ class UpdatedCurriculum(unittest.TestCase):
             href = anchor.get('href', '')
             if href.startswith('#'): self.assertIn(href[1:], parser.ids)
             if 'download' in anchor:
-                self.assertEqual(anchor['download'], 'curriculo-richard-balestrim.pdf')
+                self.assertEqual(anchor['download'], 'Richard_Marlon_Balestrim_CV_PT.pdf')
                 self.assertTrue((ROOT/href).read_bytes().startswith(b'%PDF-'))
 
 if __name__ == '__main__': unittest.main()

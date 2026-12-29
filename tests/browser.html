@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>CV browser checks</title>
+<html lang="en"><meta charset="utf-8"><link rel="icon" href="../assets/favicon.svg"><title>CV browser checks</title>
 <body><pre id="results">RUNNING</pre><iframe id="cv" src="../index.html" title="Résumé under test" style="width:1280px;height:900px"></iframe>
 <script>
 const frame = document.querySelector('#cv');
@@ -83,7 +83,7 @@ function coverage(lang) {
     });
     check(saved.filename === filename, lang+': click saves matching filename');
     check(await sha256(saved.bytes) === await sha256(expected),lang+': click preserves file bytes');
-    if(lang === 'pt-BR') check(await sha256(saved.bytes) === '55aeac1f9e297b7415038956cc07b06bde70345ba00f92853a2b759736e02788','Portuguese original SHA-256');
+    if(lang === 'pt-BR') check(await sha256(saved.bytes) === 'f02b5c439da5ff5bbb81edccd2eac66d6239d254f8a5aea08804228d5f076f0e','Portuguese original SHA-256');
   }
   for (const lang of Object.keys(expectedFiles)) await exerciseDownload(lang);
   choose('es-AR');

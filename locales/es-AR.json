@@ -146,7 +146,7 @@
   "internationalThree": "Experiencia multicultural Brasil-Argentina, con fluidez en español y portugués.",
   "projectVersioning": "Organización y control de versiones de los proyectos con Git/GitHub.",
   "downloadNote": "PDF · Español · 2 páginas",
-  "downloadHint": "Descargar el currículum actualizado en portugués, 2 páginas",
+  "downloadHint": "Descargar el currículum en español, 2 páginas",
   "downloadUnavailable": "La versión en español no está disponible en este momento. No se pudo obtener el PDF. Volvé a intentarlo más tarde.",
   "current000": "Identificación y contacto",
   "current001": "Objetivo profesional",
@@ -168,7 +168,7 @@
   "current017": "Validación de usuarios con Jest, API REST y Swaguer agosto/2026",
   "current018": "Desarrollo de una aplicación de validación de usuarios con JavaScript y una API REST CRUD con Node.js y Express. Creación de pruebas unitarias con Jest y pruebas de endpoints con Supertest, con 25 pruebas aprobadas y un 94,44% de cobertura de instrucciones. Documentación interactiva de la API con Swagger e interfaz web con HTML y CSS.",
   "current019": "Los enlaces y el contenido funcionan sin JavaScript. El botón de descarga ofrece el PDF actualizado en portugués.",
-  "current020": "PDF sin teléfono · Portugués · 2 páginas",
+  "current020": "PDF · Español · 2 páginas",
   "current021": "OBJETIVO PROFESIONAL",
   "current022": "RESUMEN DE CALIFICACIONES",
   "current023": "FORMACIÓN",
@@ -195,5 +195,13 @@
   "current044": "Apoyo en el depósito, preparación de productos y abastecimiento de las áreas de venta.",
   "current045": "Trabajo con agilidad, atención a los detalles, responsabilidad y adaptabilidad a distintas rutinas operativas.",
   "current046": "JavaScript | TypeScript | HTML | CSS | React | Python. Pruebas manuales | pruebas automatizadas | Cypress | Appium | Postman | Charles Proxy | k6 | JMeter | SQL | NoSQL | MongoDB | Git/GitHub | Docker | Jenkinsfile | pruebas de API | pruebas end-to-end | documentación de errores y validación de reglas de negocio.",
-  "current047": "EXPERIENCIA INTERNACIONAL"
+  "current047": "EXPERIENCIA INTERNACIONAL",
+  "course0": "Programador básico - Escuela de Educación Secundaria N° 13 Mar del Tuyú - La Costa - 2009",
+  "course1": "Aprendé TypeScript en 7 días con proyectos prácticos - Udemy - 2025",
+  "course2": "JavaScript de Cero a Avanzado - Udemy - 2025",
+  "course3": "Formación en Desarrollo Web Completo + 50 Proyectos Reales - Udemy - 2025",
+  "course4": "Aprendé Programación en Python para principiantes - Udemy - 2025",
+  "course5": "Ingeniería de Prompts con IA - Udemy - 2025",
+  "course6": "Plan de carrera - EBAC - 2025",
+  "course7": "Inteligencia Artificial - EBAC - 2025"
 }

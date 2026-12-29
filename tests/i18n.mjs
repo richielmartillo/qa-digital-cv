@@ -63,7 +63,7 @@ test('restricted storage does not prevent translation; theme and download stay t
   assert.equal(app.nodes['.theme-label'].textContent, 'Futuristic mode');
   app.api.setLanguage('es-AR');
   assert.equal(app.nodes['.theme-label'].textContent, 'Modo futurista');
-  assert.match(app.nodes['.download-button'].attrs['aria-label'], /portugués/);
+  assert.match(app.nodes['.download-button'].attrs['aria-label'], /español/);
   assert.equal(app.nodes['#language-status'].textContent, catalogs['es-AR'].languageChanged);
 });
 test('language picker supports focus, arrows, Escape, outside click and focus departure', () => {
